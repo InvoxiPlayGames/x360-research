@@ -1,6 +1,6 @@
 **Emma's Xbox 360 Research Notes - Networking**
 
-Updated 24th October 2026.
+Updated 25th October 2026.
 
 # Windows Media Center Extender
 
@@ -174,7 +174,7 @@ the fields more sensibly.
 | 1 / MEDIA_PLAYER | 0x14 | char[0x14] | Not used by MCX. |
 | 2 / XESLED_VERSION | 0xA | uint32 | The version of the last-run MCX XEX |
 | 3 / XESLED_TRUST_SECRET | 0x14 | GUID (BE) | The GUID of the Media Center server in big endian. |
-| 4 / XESLED_TRUST_CODE | 0x8 | NULL | Only seen as all zeroes. |
+| 4 / XESLED_TRUST_CODE | 0x8 | uint32 | Generated OTP code for pairing, zero when paired. |
 | 5 / XESLED_HOST_ID | 0x14 | GUID (LE) | The GUID of the Media Center server in little endian. |
 | 6 / XESLED_KEY | 0x65C | XeSled_Key_t | See below. |
 | 7 / XESLED_HOST_MAC_ADDRESS | 0x6 | byte[0x6] | The MAC address of the Media Center server PC. |
@@ -190,7 +190,7 @@ As of MCX version v2.0.25960.4, from Windows 7.
 | ------ | ----------- | ----------- |
 | `0x00` | uint16 | Version? Always `2` |
 | `0x02` | char[0x2B] | Media Center server GUID string prefixed with `uuid:` |
-| `0x2D` | byte[0x14] | Unknown SHA-1 hash *(TODO: of what?)* |
+| `0x2D` | byte[0x14] | SHA-1 hash of the Media Center host's certificate |
 | `0x41` | byte | Unpopulated, unused? |
 
 The remainder of the 0x65C byte block is uncleared stack memory contents from
